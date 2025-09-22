@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Κατάλογος Καφετέριας</title>
+<style>
+body { font-family: Arial; margin:0; padding:0; background:#fafafa; color:#333; }
+header { background:#6f4e37; color:white; text-align:center; padding:1rem; }
+h1{margin:0;}
+.menu{ max-width:900px; margin:2rem auto; padding:1rem; display:grid; gap:2rem; }
+.category h2{border-bottom:2px solid #6f4e37; padding-bottom:0.5rem; margin-bottom:1rem;}
+.item{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; background:#fff; border-radius:10px; padding:0.5rem 1rem; box-shadow:0 2px 5px rgba(0,0,0,0.1); margin-bottom:0.5rem;}
+.item img{width:60px;height:60px;object-fit:cover;border-radius:8px;margin-right:10px;}
+.details{flex:1;display:flex;align-items:center;gap:10px;}
+.price{font-weight:bold;}
+</style>
+</head>
+<body>
+<header><h1>Κατάλογος Καφετέριας</h1></header>
+<div class="menu" id="menu"></div>
+
+<script>
+fetch('/menu/products.json')
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById('menu');
+    let categories = {};
+    data.forEach(item => {
+      if(!categories[item.category]) categories[item.category]=[];
+      categories[item.category].push(item);
+    });
+
+    for(let cat in categories){
+      let catDiv = document.createElement('div');
+      catDiv.className='category';
+      catDiv.innerHTML=`<h2>${cat}</h2>`;
+      categories[cat].forEach(i=>{
+        catDiv.innerHTML += `<div class='item'><div class='details'><img src='${i.image}' alt='${i.title}'><span>${i.title}</span></div><span class='price'>€${i.price}</span></div>`;
+      });
+      container.appendChild(catDiv);
+    }
+  });
+</script>
+</body>
+</html>

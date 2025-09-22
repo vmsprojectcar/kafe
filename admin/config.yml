@@ -1,0 +1,18 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "menu"
+    label: "Κατάλογος"
+    folder: "menu"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Τίτλος", name: "title", widget: "string" }
+      - { label: "Κατηγορία", name: "category", widget: "select", options: ["Καφέδες", "Ροφήματα", "Σνακ"] }
+      - { label: "Τιμή", name: "price", widget: "string" }
+      - { label: "Εικόνα", name: "image", widget: "image" }

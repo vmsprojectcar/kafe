@@ -1,0 +1,5 @@
+[
+  {"title":"Εσπρέσο","category":"Καφέδες","price":"2.00","image":"/images/uploads/espresso.jpg"},
+  {"title":"Καπουτσίνο","category":"Καφέδες","price":"2.50","image":"/images/uploads/cappuccino.jpg"},
+  {"title":"Φρέντο Εσπρέσο","category":"Καφέδες","price":"3.00","image":"/images/uploads/freddo.jpg"}
+]
